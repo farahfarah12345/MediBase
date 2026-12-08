@@ -106,7 +106,7 @@ $currentScript  = basename($_SERVER['PHP_SELF']);
     <div style="font-size:22px">🏥</div>
     <div>
       <div style="font-weight:700;color:#fff;font-size:14px">MediBase</div>
-      <div style="font-size:10px;color:#64748b">University Health v2</div>
+      <div style="font-size:10px;color:#64748b">University Health</div>
     </div>
   </div>
 

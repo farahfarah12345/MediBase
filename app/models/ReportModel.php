@@ -6,11 +6,14 @@ class ReportModel {
     private PDO $db;
     public function __construct() { $this->db = getDB(); }
 
-    /** Fig. 6a: appointments grouped by the doctor's department */
+    /** Fig. 6a: appointments grouped by the patient's academic department (a university
+     *  health center has no clinical specialty departments, so we group by who is being served) */
     public function appointmentsByDepartment(): array {
         return $this->db->query(
-            "SELECT COALESCE(NULLIF(TRIM(d.department),''), 'Unassigned') AS department, COUNT(*) AS total
-             FROM `appointments` a JOIN `doctors` d ON d.doctor_id = a.doctor_id
+            "SELECT COALESCE(NULLIF(TRIM(u.department),''), NULLIF(TRIM(p.course),''), 'Unassigned') AS department, COUNT(*) AS total
+             FROM `appointments` a
+             JOIN `patients` p ON p.patient_id = a.patient_id
+             JOIN `user` u     ON u.user_id    = p.user_id
              GROUP BY 1 ORDER BY total DESC, department")->fetchAll();
     }
 

@@ -61,7 +61,7 @@
 
 <!-- Paper Fig. 6: dashboard outputs -->
 <div class="grid-2 chart-grid">
-  <div class="card"><div class="card-title">🏢 Appointments by department (bar)</div><div class="chart-box"><canvas id="chDept"></canvas></div></div>
+  <div class="card"><div class="card-title">🏢 Appointments by department (bar)</div><div class="chart-box" style="height:340px"><canvas id="chDept"></canvas></div></div>
   <div class="card"><div class="card-title">📈 Patient growth trend (line)</div><div class="chart-box"><canvas id="chGrowth"></canvas></div></div>
   <div class="card"><div class="card-title">📁 Report types distribution (pie)</div><div class="chart-box"><canvas id="chTypes"></canvas></div></div>
   <div class="card"><div class="card-title">🗓 Monthly summary</div>
@@ -175,7 +175,7 @@
 
   if (!empty('chDept', dept)) new Chart(chDept, { type: 'bar', data: { labels: dept.labels,
       datasets: [{ label: 'Appointments', data: dept.data, backgroundColor: '#2563eb' }] },
-      options: { ...base, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+      options: { ...base, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { autoSkip: false } } } } });
   if (!empty('chGrowth', {data: growth.total})) new Chart(chGrowth, { type: 'line', data: { labels: growth.labels,
       datasets: [{ label: 'Total patients', data: growth.total, borderColor: '#2563eb', backgroundColor: '#2563eb', tension: .3 },
                  { label: 'New patients', data: growth.new, borderColor: '#16a34a', backgroundColor: '#16a34a', tension: .3 }] },
