@@ -1,0 +1,4 @@
+uploads/medical/*
+!uploads/medical/.gitignore
+*.log
+.DS_Store
